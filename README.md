@@ -1,6 +1,6 @@
 # DSA — C++ Learning Journey
 
-A structured, hands-on collection of Data Structures and Algorithms (DSA) solutions in **C++**, organized by training day and topic. Each solution includes short comments, the core approach, and complexity notes.
+A structured, hands-on collection of Data Structures and Algorithms (DSA) solutions in **C++**, organized by training day and topic. Approaches and complexity notes are documented in this README; source files are comment-free.
 
 ## Day 01 — Arrays and Vectors
 
@@ -28,4 +28,16 @@ A structured, hands-on collection of Data Structures and Algorithms (DSA) soluti
 - Each `.cpp` file contains a **LeetCode-style `class Solution`**. Paste one file's solution into the corresponding LeetCode problem; these files intentionally do not include `main()`.
 - Extra memory from a returned copy or vector growth can be O(n) even when the algorithm uses only constant-sized local variables.
 - This is a learning record, not a claim that all five problems were independently solved.
-- Day 02 is planned around running counters, in-place arrays, and two pointers.
+
+## Day 02 — Array Patterns
+
+| Problem | Approach | Time | Auxiliary space | Learning record |
+|---|---|---|---|---|
+| [485 — Max Consecutive Ones](Day-02-Array-Patterns/485_Max_Consecutive_Ones.cpp) | Running counter and maximum | O(n) | O(1) | Guided |
+| [485 — Alternative](Day-02-Array-Patterns/485_Max_Consecutive_Ones_Two_Pointers.cpp) | Two pointers | O(n) | O(1) | Reviewed alternative |
+| [1295 — Even Number of Digits](Day-02-Array-Patterns/1295_Find_Numbers_with_Even_Number_of_Digits.cpp) | Recursive digit count | O(n*d) | O(d) | Guided |
+| [27 — Remove Element](Day-02-Array-Patterns/27_Remove_Element.cpp) | Read/write pointers | O(n) | O(1) | First attempt |
+| [283 — Move Zeroes](Day-02-Array-Patterns/283_Move_Zeroes.cpp) | Two pointers and swap | O(n) | O(1) | First attempt |
+| [26 — Remove Duplicates](Day-02-Array-Patterns/26_Remove_Duplicates_from_Sorted_Array.cpp) | Adjacent comparison and compaction | O(n) | O(1) | First attempt |
+
+Day 02: five problems completed, three correct first attempts and two guided solutions. Official LeetCode acceptance is unverified for Day 02. Here d is the maximum digit count.
