@@ -41,3 +41,28 @@ A structured, hands-on collection of Data Structures and Algorithms (DSA) soluti
 | [26 — Remove Duplicates](Day-02-Array-Patterns/26_Remove_Duplicates_from_Sorted_Array.cpp) | Adjacent comparison and compaction | O(n) | O(1) | First attempt |
 
 Day 02: five problems completed, three correct first attempts and two guided solutions. Official LeetCode acceptance is unverified for Day 02. Here d is the maximum digit count.
+
+## Day 03 — Hashing, Bit Manipulation and Searching
+
+| Problem | Approach | Time | Auxiliary space | Learning record |
+|---|---|---|---|---|
+| [217 — Contains Duplicate](Day-03-Hashing-and-Searching/217_Contains_Duplicate.cpp) | Hash set membership | O(n) average | O(n) | First attempt |
+| [136 — Single Number](Day-03-Hashing-and-Searching/136_Single_Number.cpp) | XOR cancellation | O(n) | O(1) | First attempt |
+| [268 — Missing Number](Day-03-Hashing-and-Searching/268_Missing_Number.cpp) | Expected sum minus actual sum | O(n) | O(1) | Guided |
+| [268 — Alternative](Day-03-Hashing-and-Searching/268_Missing_Number_XOR.cpp) | XOR indices and values | O(n) | O(1) | Reviewed alternative |
+| [704 — Binary Search](Day-03-Hashing-and-Searching/704_Binary_Search.cpp) | Halve the sorted search range | O(log n) | O(1) | Guided |
+| [1 — Two Sum](Day-03-Hashing-and-Searching/1_Two_Sum.cpp) | Hash map of values and original indices | O(n) average | O(n) | Guided |
+| [1 — Alternative](Day-03-Hashing-and-Searching/1_Two_Sum_Brute_Force.cpp) | Check all distinct pairs | O(n²) | O(1) | Reviewed alternative |
+
+**Day 03 summary:** five problems studied; two correct first attempts and three guided solutions. Two alternative approaches are included for revision. Official LeetCode acceptance has not been verified for Day 03.
+
+### Important takeaways
+
+- Use an `unordered_set` to check whether a value has appeared before, and an `unordered_map` to associate values with indices.
+- XOR cancels equal pairs: `x ^ x == 0` and `x ^ 0 == x`.
+- Missing Number contains distinct values from 0 to n with exactly one missing value; the sum formula or XOR finds it in linear time.
+- Binary search requires sorted data. Update the search bounds using `mid`, return the index on success, and return -1 if absent.
+- Two Sum (LeetCode 1) is not necessarily sorted and requires original indices. Look up the complement before inserting the current element so that an index is not reused.
+- Hash-table operations are O(1) on average, but collisions can make the worst-case time O(n²) for these full traversals.
+
+**Cumulative progress:** 15 distinct problems studied across 3 days, including guided solutions.
