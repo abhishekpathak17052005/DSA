@@ -65,4 +65,30 @@ Day 02: five problems completed, three correct first attempts and two guided sol
 - Two Sum (LeetCode 1) is not necessarily sorted and requires original indices. Look up the complement before inserting the current element so that an index is not reused.
 - Hash-table operations are O(1) on average, but collisions can make the worst-case time O(n²) for these full traversals.
 
-**Cumulative progress:** 15 distinct problems studied across 3 days, including guided solutions.
+## Day 04 — Strings and Two Pointers
+
+| Problem | Approach | Time | Auxiliary space | Learning record |
+|---|---|---|---|---|
+| [344 — Reverse String](Day-04-Two-Pointers/344_Reverse_String.cpp) | Swap opposite characters | O(n) | O(1) | Guided |
+| [344 — Built-in alternative](Day-04-Two-Pointers/344_Reverse_String_Built_In.cpp) | `std::reverse` | O(n) | O(1) | Reviewed alternative |
+| [125 — Valid Palindrome](Day-04-Two-Pointers/125_Valid_Palindrome.cpp) | Skip non-alphanumeric characters; compare lowercase | O(n) | O(1)* | Guided |
+| [125 — Filtered string alternative](Day-04-Two-Pointers/125_Valid_Palindrome_Filtered_String.cpp) | Filter and compare | O(n) | O(n) | Reviewed alternative |
+| [977 — Squares of a Sorted Array](Day-04-Two-Pointers/977_Squares_of_a_Sorted_Array.cpp) | Square and sort | O(n log n) | Typically O(log n)* | Independent basic solution |
+| [977 — Two-pointer alternative](Day-04-Two-Pointers/977_Squares_of_a_Sorted_Array_Two_Pointers.cpp) | Compare endpoint squares; fill output backwards | O(n) | O(1)* | Guided optimization |
+| [167 — Two Sum II](Day-04-Two-Pointers/167_Two_Sum_II.cpp) | Compare endpoint sum with target | O(n) | O(1) | Independent optimal solution |
+| [11 — Container With Most Water](Day-04-Two-Pointers/11_Container_With_Most_Water.cpp) | Running maximum; move shorter wall | O(n) | O(1) | Guided |
+
+**Day 04 summary:** five problems studied; two independently solved (one basic and one optimal), three guided. Three alternative implementations are included, including the guided O(n) optimization for 977. Official LeetCode acceptance has not been verified for Day 04.
+
+\* Auxiliary space excludes the returned vector for 977 and the by-value input string copy for the optimal palindrome solution. The sorting implementation determines its stack space.
+
+### Important takeaways
+
+- Strings and character vectors support zero-based indexing. Spaces and punctuation also occupy indices.
+- Use `isalnum()` and `tolower()` to compare only letters and digits without case differences.
+- `left < right` is appropriate for swapping or comparing distinct pairs; `left <= right` processes the final remaining element when filling sorted squares.
+- Sorted Squares: the largest remaining square comes from one endpoint, so fill the output from right to left.
+- Two Sum II uses sorted input and returns one-based indices; do not confuse it with the unsorted Two Sum problem.
+- Container With Most Water: width is the difference between **indices**; water height is the smaller of the two **values**. Move the shorter wall inward after updating the running maximum. When heights are equal, either wall may move.
+
+**Cumulative progress:** 20 distinct problems studied across 4 days, including guided solutions.
