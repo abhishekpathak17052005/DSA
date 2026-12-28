@@ -91,4 +91,30 @@ Day 02: five problems completed, three correct first attempts and two guided sol
 - Two Sum II uses sorted input and returns one-based indices; do not confuse it with the unsorted Two Sum problem.
 - Container With Most Water: width is the difference between **indices**; water height is the smaller of the two **values**. Move the shorter wall inward after updating the running maximum. When heights are equal, either wall may move.
 
-**Cumulative progress:** 20 distinct problems studied across 4 days, including guided solutions.
+## Day 05 — Advanced Two Pointers
+
+| Problem | Approach | Time | Auxiliary space | Learning record |
+|---|---|---|---|---|
+| [88 — Merge Sorted Array](Day-05-Advanced-Two-Pointers/88_Merge_Sorted_Array.cpp) | Collect valid values, sort, copy back | O((m+n) log(m+n)) | O(m+n) | Independent basic solution |
+| [88 — Backward merge](Day-05-Advanced-Two-Pointers/88_Merge_Sorted_Array_Backward.cpp) | Fill the input from the end | O(m+n) | O(1) | Guided optimization |
+| [88 — Forward merge](Day-05-Advanced-Two-Pointers/88_Merge_Sorted_Array_Forward.cpp) | Merge into a temporary vector | O(m+n) | O(m+n) | Guided alternative |
+| [392 — Is Subsequence](Day-05-Advanced-Two-Pointers/392_Is_Subsequence.cpp) | Advance the matched prefix only on equality | O(|t|) | O(1)* | Guided |
+| [345 — Reverse Vowels](Day-05-Advanced-Two-Pointers/345_Reverse_Vowels_of_a_String.cpp) | Vowel membership and opposite pointers | O(n) | O(1)* | Guided |
+| [80 — Remove Duplicates from Sorted Array II](Day-05-Advanced-Two-Pointers/80_Remove_Duplicates_from_Sorted_Array_II.cpp) | Compare with the element two positions behind the write pointer | O(n) | O(1) | Independent optimal solution |
+| [15 — 3Sum](Day-05-Advanced-Two-Pointers/15_3Sum.cpp) | Sort, fix one element, search pairs, skip duplicates | O(n²) | Typically O(log n)* | Guided |
+
+**Day 05 summary:** five distinct problems studied; two independently solved (88 basic and 80 optimal), three guided. Two additional merge implementations are included. All seven C++17 implementations compiled independently and passed 1,450 local test executions (deterministic edge cases and seeded reference-comparison tests). Official LeetCode acceptance has not been verified for Day 05.
+
+\* Auxiliary space excludes by-value input string copies, returned strings and the 3Sum output. Vowel membership stores a constant-sized set. The sorting implementation determines its stack space; the 3Sum result can require O(n²) space in the worst case.
+
+### Important takeaways
+
+- In-place merge from right to left avoids overwriting unread valid elements of the first array.
+- Subsequence matching preserves relative character order; the full first string must be matched, including the empty-string case.
+- Use a fixed set of uppercase and lowercase vowels; ensure at least one pointer moves on every iteration.
+- To keep at most two duplicates in sorted data, compare the read value with the accepted value at write index minus two.
+- For 3Sum, sorting makes pair-search pointer movement predictable. Fix one index, reset both pointers, and move left or right according to the sum.
+- Insert three **values** into a two-dimensional vector using `push_back({a, b, c})`. Skip repeated fixed values and repeated pointer values after recording a valid triplet. Equal elements at distinct indices may form a valid triplet.
+
+**Cumulative progress:** 25 distinct problems studied across 5 days, including guided solutions.
+
